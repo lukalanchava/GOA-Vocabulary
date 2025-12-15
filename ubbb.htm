@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOA Vocabulary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="image.jpg">
+    <style>
+        :root {
+            --primary-color: #00ff87; /* Vibrant Green */
+            --primary-light: #00e5ff; /* Cyan accent */
+            --accent-color: #ff2d55;  /* Striking Red */
+            --bg-color: #121212;      /* Deep Black */
+            --surface-color: rgba(30, 30, 30, 0.85); /* Dark Surface */
+            --text-color: #e0e0e0;      /* Off-white Text */
+            --border-color: #333;     /* Dark Border */
+            --shadow-color: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('image.png');
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 1em;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2em auto;
+            padding: 2em;
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h2 {
+            background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            font-size: 2.5em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .search-container {
+            margin-bottom: 2em;
+        }
+
+        #vocab-search {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--primary-color);
+            background-color: #2a2a2a;
+            color: var(--text-color);
+            font-size: 16px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+            transition: all 0.3s ease;
+        }
+
+        #vocab-search:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.3);
+        }
+
+        .vocab-list {
+            display: grid;
+            gap: 1em;
+        }
+
+        .vocab-item {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 1em;
+            padding: 1em;
+            border-radius: 6px;
+            background-color: #1e1e1e;
+            border-left: 5px solid;
+            border-image: linear-gradient(to bottom, var(--primary-color), var(--primary-light)) 1;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .vocab-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 6px 16px var(--shadow-color);
+        }
+
+        .vocab-item:nth-child(odd) {
+            background-color: #222222;
+        }
+
+        dt {
+            font-weight: bold;
+            color: var(--primary-color);
+            grid-column: 1;
+            align-self: center;
+        }
+
+        dd {
+            grid-column: 2;
+            margin-left: 0;
+            align-self: center;
+            color: #b0b0b0;
+            border-bottom: none; /* Remove previous border */
+        }
+
+        .no-results-message {
+            display: none; /* Hidden by default */
+            text-align: center;
+            padding: 2em;
+            color: #888;
+            font-style: italic;
+        }
+        /* Responsive design for smaller screens */
+        @media (max-width: 600px) {
+            .vocab-item {
+                grid-template-columns: 1fr;
+                gap: 0.5em;
+            }
+            dt,
+            dd {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>GOA Vocabulary</h2>
+
+        <div class="search-container">
+            <input type="search" id="vocab-search" placeholder="Search vocabulary...">
+        </div>
+
+        <div class="vocab-list">
+            <div class="vocab-item"><dt>syntax</dt><dd>წერის წესები</dd></div>
+            <div class="vocab-item"><dt>display</dt><dd>გამოტანა</dd></div>
+            <div class="vocab-item"><dt>print</dt><dd>ბეჭდვა</dd></div>
+            <div class="vocab-item"><dt>equal sign '='</dt><dd>ტოლობის ნიშანი</dd></div>
+            <div class="vocab-item"><dt>parenthesis '()'</dt><dd>ბრჩხილები</dd></div>
+            <div class="vocab-item"><dt>quotation marks ""</dt><dd>ბრჭყალები</dd></div>
+            <div class="vocab-item"><dt>variable</dt><dd>ცვლადი</dd></div>
+            <div class="vocab-item"><dt>variable name</dt><dd>ცვლადის მნიშვნელობა</dd></div>
+            <div class="vocab-item"><dt>string</dt><dd>ტექსტური მონაცემები</dd></div>
+            <div class="vocab-item"><dt>Paragraph</dt><dd>ტექსტი</dd></div>
+            <div class="vocab-item"><dt>Header</dt><dd>სათაური</dd></div>
+            <div class="vocab-item"><dt>Frontend</dt><dd>საიტის ვიზუალური მხარე, რასთანაც შეხება აქვს მომხმარებელს</dd></div>
+            <div class="vocab-item"><dt>Backend</dt><dd>საიტის ფუნქციონალური მხარე რომელსაც ჩვენ ვერ ვხედავთ</dd></div>
+            <div class="vocab-item"><dt>HTML</dt><dd>ტექნოლოგია რომელიც გამოიყენება საიტის სტრუქტურის შესაქმნელად</dd></div>
+            <div class="vocab-item"><dt>CSS</dt><dd>ტექნოლოგია რომელიც გამოიყენება საიტის დიზაინის შესაქმნელად</dd></div>
+            <div class="vocab-item"><dt>JavaScript</dt><dd>ენა რომლითაც ჩვენი საიტები ხდება ფუნქციონალური, ინტერაქციული</dd></div>
+            <div class="vocab-item"><dt>HTML</dt><dd>HyperText Markup language</dd></div>
+            <div class="vocab-item"><dt>Markup Symbols</dt><dd>&lt;&gt;</dd></div>
+            <div class="vocab-item"><dt>Interactivity</dt><dd>მოძრავი</dd></div>
+            <div class="vocab-item"><dt>angle brackets</dt><dd>კუთხური ბრჩხილები (&lt;&gt;)</dd></div>
+            <div class="vocab-item"><dt>button</dt><dd>ღილაკი</dd></div>
+            <div class="vocab-item"><dt>content</dt><dd>შიგთავსი</dd></div>
+            <div class="vocab-item"><dt>slash</dt><dd>დახრილი ხაზი (/)</dd></div>
+            <div class="vocab-item"><dt>web</dt><dd>ქსელი</dd></div>
+            <div class="vocab-item"><dt>page</dt><dd>გვერდი</dd></div>
+            <div class="vocab-item"><dt>convert</dt><dd>გადაყვანა</dd></div>
+            <div class="vocab-item"><dt>translate</dt><dd>გადათარგმნა</dd></div>
+            <div class="vocab-item"><dt>user</dt><dd>მომხმარებელი</dd></div>
+            <div class="vocab-item"><dt>run</dt><dd>გაშვება</dd></div>
+            <div class="vocab-item"><dt>element</dt><dd>ელემენტი</dd></div>
+            <div class="vocab-item"><dt>heading</dt><dd>სათაური</dd></div>
+            <div class="vocab-item"><dt>memory</dt><dd>მეხსიერება</dd></div>
+            <div class="vocab-item"><dt>output</dt><dd>მნიშვნელობის გამოტანა</dd></div>
+            <div class="vocab-item"><dt>data</dt><dd>მონაცემები</dd></div>
+            <div class="vocab-item"><dt>single</dt><dd>ერთმაგი</dd></div>
+            <div class="vocab-item"><dt>double</dt><dd>ორმაგი</dd></div>
+            <div class="vocab-item"><dt>line</dt><dd>ხაზი</dd></div>
+            <div class="vocab-item"><dt>modify</dt><dd>შეცვლა</dd></div>
+            <div class="vocab-item"><dt>calculation</dt><dd>გამოთვლა</dd></div>
+            <div class="vocab-item"><dt>result</dt><dd>შედეგი</dd></div>
+            <div class="vocab-item"><dt>call</dt><dd>გამოძახება</dd></div>
+            <div class="vocab-item"><dt>number</dt><dd>რიცხვი</dd></div>
+            <div class="vocab-item"><dt>numerical value</dt><dd>რიცხვითი მნიშვნელობა</dd></div>
+            <div class="vocab-item"><dt>()</dt><dd>ბრჩხილები parenthesis</dd></div>
+            <div class="vocab-item"><dt>""/''</dt><dd>ბრჭყალები quotation marks</dd></div>
+            <div class="vocab-item"><dt>statement</dt><dd>განცხადება</dd></div>
+            <div class="vocab-item"><dt>create</dt><dd>შექმნა</dd></div>
+            <div class="vocab-item"><dt>declare</dt><dd>დეკლარირება/შექმნა</dd></div>
+            <div class="vocab-item"><dt>execute</dt><dd>გაშვება</dd></div>
+            <div class="vocab-item"><dt>run</dt><dd>გაშვება</dd></div>
+            <div class="vocab-item"><dt>error</dt><dd>შეცდომა, ხარვეზი კოდში</dd></div>
+            <div class="vocab-item"><dt>debugging</dt><dd>შეცდომების გამოსწორება</dd></div>
+            <div class="vocab-item"><dt>fixing errors</dt><dd>შეცომდების აღრმოფხრვა</dd></div>
+            <div class="vocab-item"><dt>perform operation</dt><dd>ოპერაციის შესრულება</dd></div>
+            <div class="vocab-item"><dt>add</dt><dd>დამატება</dd></div>
+            <div class="vocab-item"><dt>subtract</dt><dd>გამოკლება</dd></div>
+            <div class="vocab-item"><dt>multiply</dt><dd>გამრავლება</dd></div>
+            <div class="vocab-item"><dt>divide</dt><dd>გაყოფა</dd></div>
+            <div class="vocab-item"><dt>შექმნა</dt><dd>დეკლარირება</dd></div>
+            <div class="vocab-item"><dt>store</dt><dd>შენახვაი</dd></div>
+            <div class="vocab-item"><dt>source (src)</dt><dd>წყარო</dd></div>
+            <div class="vocab-item"><dt>search</dt><dd>ძიება</dd></div>
+            <div class="vocab-item"><dt>server</dt><dd>კომპიუტერი რომელიც მუდმივ კავშირშია ინტერნეტთან</dd></div>
+            <div class="vocab-item"><dt>location/address</dt><dd>მისამართი</dd></div>
+            <div class="vocab-item"><dt>typo</dt><dd>წერითი შეცდომა</dd></div>
+            <div class="vocab-item"><dt>case insensitive</dt><dd>დიდი/პატარა ასოების მიმართ გულგრილი</dd></div>
+            <div class="vocab-item"><dt>search engine</dt><dd>საძიებო ძრავა</dd></div>
+            <div class="vocab-item"><dt>request</dt><dd>მოთხოვნა</dd></div>
+            <div class="vocab-item"><dt>level</dt><dd>დონე</dd></div>
+            <div class="vocab-item"><dt>empty</dt><dd>ცარიელი</dd></div>
+            <div class="vocab-item"><dt>temporarily</dt><dd>დროებით</dd></div>
+            <div class="vocab-item"><dt>disable</dt><dd>გამორთვა</dd></div>
+            <div class="vocab-item"><dt>organize</dt><dd>მოწესრიგება, დალაგება</dd></div>
+            <div class="vocab-item"><dt>explain</dt><dd>ახსნა, განმარტება</dd></div>
+            <div class="vocab-item"><dt>white space</dt><dd>1-ზე მეტი space</dd></div>
+            <div class="vocab-item"><dt>line break</dt><dd>ხაზის გაწყვეტა</dd></div>
+            <div class="vocab-item"><dt>head</dt><dd>თავი</dd></div>
+            <div class="vocab-item"><dt>body</dt><dd>ტანი</dd></div>
+            <div class="vocab-item"><dt>content</dt><dd>შიგთავსი</dd></div>
+            <div class="vocab-item"><dt>nesting</dt><dd>ჩაშენება</dd></div>
+            <div class="vocab-item"><dt>text formatting</dt><dd>ტექსტის გასტილვა</dd></div>
+            <div class="vocab-item"><dt>bold</dt><dd>მუქი, გამოკვეთილი</dd></div>
+            <div class="vocab-item"><dt>italic</dt><dd>იტალიური, დახრილი</dd></div>
+            <div class="vocab-item"><dt>underline</dt><dd>ქვედახაზი</dd></div>
+            <div class="vocab-item"><dt>semantic</dt><dd>ემოციური დატვირთვის მქონე</dd></div>
+            <div class="vocab-item"><dt>strong</dt><dd>ძლიერი, მნიშვნელოვია</dd></div>
+            <div class="vocab-item"><dt>emphasis</dt><dd>ემფაზისი</dd></div>
+            <div class="vocab-item"><dt>connect</dt><dd>დაკავშირება</dd></div>
+            <div class="vocab-item"><dt>anchor</dt><dd>ღუზა</dd></div>
+            <div class="vocab-item"><dt>hypertext</dt><dd>ტექსტი რომლის მიღმაც ბმულია</dd></div>
+            <div class="vocab-item"><dt>link</dt><dd>ბმული</dd></div>
+            <div class="vocab-item"><dt>domain name</dt><dd>საიტის სახელის ის ნაწილი რომელიც ყველა მის ქვეგვერდზე იგივე რჩება</dd></div>
+            <div class="vocab-item"><dt>inclusive</dt><dd>მომცველი</dd></div>
+            <div class="vocab-item"><dt>accessible</dt><dd>ხელმისაწვდომი</dd></div>
+            <div class="vocab-item"><dt>format</dt><dd>ფორმატი, სახე</dd></div>
+            <div class="vocab-item"><dt>web accessibility</dt><dd>საიტის თავსებადობა</dd></div>
+            <div class="vocab-item"><dt>screen reader</dt><dd>ეკრანის მკითხველი</dd></div>
+            <div class="vocab-item"><dt>collaboration</dt><dd>თანამშრომლობა</dd></div>
+            <div class="vocab-item"><dt>compatible</dt><dd>თავსებადი</dd></div>
+            <div class="vocab-item"><dt>effective</dt><dd>ეფექტური</dd></div>
+            <div class="vocab-item"><dt>loaded</dt><dd>ჩატვირთული</dd></div>
+            <div class="vocab-item"><dt>indentation</dt><dd>ინდენტაცია (ცარიელი სივრცე ხაზის დასაწყისში)</dd></div>
+            <div class="vocab-item"><dt>best practice</dt><dd>საუკეთესო პრაქტიკა</dd></div>
+            <div class="vocab-item"><dt>matching</dt><dd>შესატყვისი</dd></div>
+            <div class="vocab-item"><dt>attach</dt><dd>მიმაგრება</dd></div>
+            <div class="vocab-item"><dt>hash symbol</dt><dd>დიეზი #</dd></div>
+            <div class="vocab-item"><dt>underscore</dt><dd>ქვედატირე _</dd></div>
+            <div class="vocab-item"><dt>Displaying</dt><dd>გამოტანა, ერკანზე გამოსახულების გამოტანა</dd></div>
+            <div class="vocab-item"><dt>Declaring</dt><dd>შექმნა, გამოცხადება</dd></div>
+            <div class="vocab-item"><dt>good practice</dt><dd>კარგი პრაქტიკა</dd></div>
+            <div class="vocab-item"><dt>comments</dt><dd>კომენტარი</dd></div>
+            <div class="vocab-item"><dt>instruction</dt><dd>დავალება</dd></div>
+            <div class="vocab-item"><dt>case-sensitve</dt><dd>ქეისისადმი (დიდი-პატარა ასოების) მგრძნობიარე</dd></div>
+            <div class="vocab-item"><dt>uppercase</dt><dd>დიდი ასოები</dd></div>
+            <div class="vocab-item"><dt>lowercase</dt><dd>პატარა ასოები</dd></div>
+            <div class="vocab-item"><dt>Output</dt><dd>გამოტანა</dd></div>
+            <div class="vocab-item"><dt>Input</dt><dd>შეტანა</dd></div>
+            <div class="vocab-item"><dt>Data Types</dt><dd>მონაცემთა ტიპები</dd></div>
+            <div class="vocab-item"><dt>string</dt><dd>ტექსტური მონაცემი, რომელიც იწერება ბრჭყალებში</dd></div>
+            <div class="vocab-item"><dt>integer</dt><dd>მთელი რიცხვი</dd></div>
+            <div class="vocab-item"><dt>join</dt><dd>გაერთიანება, შესვლა</dd></div>
+            <div class="vocab-item"><dt>add</dt><dd>დამატება</dd></div>
+            <div class="vocab-item"><dt>insert</dt><dd>ჩასმა</dd></div>
+            <div class="vocab-item"><dt>concatenation</dt><dd>string ტიპის მონაცემების გაერთიანება</dd></div>
+            <div class="vocab-item"><dt>order</dt><dd>დალაგებული</dd></div>
+            <div class="vocab-item"><dt>unorder</dt><dd>დაულაგებელი</dd></div>
+            <div class="vocab-item"><dt>contain</dt><dd>მოიცავს</dd></div>
+            <div class="vocab-item"><dt>item</dt><dd>ნივთი</dd></div>
+            <div class="vocab-item"><dt>attribute</dt><dd>ატრიუბტი</dd></div>
+            <div class="vocab-item"><dt>optional</dt><dd>არჩევითი</dd></div>
+            <div class="vocab-item"><dt>required</dt><dd>საჭირო</dd></div>
+            <div class="vocab-item"><dt>size</dt><dd>ზომა</dd></div>
+            <div class="vocab-item"><dt>label</dt><dd>ეტიკეტი</dd></div>
+            <div class="vocab-item"><dt>width</dt><dd>სიგანე</dd></div>
+            <div class="vocab-item"><dt>height</dt><dd>სიმაღლე</dd></div>
+            <div class="vocab-item"><dt>pair</dt><dd>წყვილი</dd></div>
+            <div class="vocab-item"><dt>aspect ratio</dt><dd>თანაფარდობა</dd></div>
+            <div class="vocab-item"><dt>change</dt><dd>შეცვლა</dd></div>
+            <div class="vocab-item"><dt>distortion</dt><dd>დამახინჯება</dd></div>
+            <div class="vocab-item"><dt>additional</dt><dd>დამატებითი</dd></div>
+            <div class="vocab-item"><dt>correctly</dt><dd>სწორად</dd></div>
+            <div class="vocab-item"><dt>specified</dt><dd>დაზუსტებული</dd></div>
+            <div class="vocab-item"><dt>shape</dt><dd>ფორმა</dd></div>
+            <div class="vocab-item"><dt>navigation</dt><dd>ნავიგაცია</dd></div>
+            <div class="vocab-item"><dt>multiple</dt><dd>მრავალი</dd></div>
+            <div class="vocab-item"><dt>single</dt><dd>ერთი</dd></div>
+            <div class="vocab-item"><dt>impact</dt><dd>გავლენა</dd></div>
+            <div class="vocab-item"><dt>set</dt><dd>კომპლექტი</dd></div>
+            <div class="vocab-item"><dt>extension</dt><dd>გაფართოება</dd></div>
+            <div class="vocab-item"><dt>mark</dt><dd>მონიშვნა</dd></div>
+            <div class="vocab-item"><dt>unique</dt><dd>უნიკალური, განუმეორებელი</dd></div>
+            <div class="vocab-item"><dt>target</dt><dd>სამიზნე</dd></div>
+            <div class="vocab-item"><dt>targets</dt><dd>უმიზნებს, მიუთითებს</dd></div>
+            <div class="vocab-item"><dt>id</dt><dd>უნიკალური ნომერი</dd></div>
+            <div class="vocab-item"><dt>form</dt><dd>კითხვარი, ინფორმაციის შესავსები ანკეტა</dd></div>
+            <div class="vocab-item"><dt>comparsion</dt><dd>შედარება</dd></div>
+            <div class="vocab-item"><dt>arithmetic operator</dt><dd>არითმეტიკული ოპერატორი</dd></div>
+            <div class="vocab-item"><dt>comparsion operator</dt><dd>შედარების ოპერატორი</dd></div>
+            <div class="vocab-item"><dt>logical operator</dt><dd>ლოგიკური ოპერატორი</dd></div>
+            <div class="vocab-item"><dt>and</dt><dd>და</dd></div>
+            <div class="vocab-item"><dt>or</dt><dd>ან</dd></div>
+            <div class="vocab-item"><dt>result</dt><dd>შედეგი</dd></div>
+            <div class="vocab-item"><dt>circut</dt><dd>წრედი</dd></div>
+            <div class="vocab-item"><dt>switch</dt><dd>გადართვა/გადამრთველი</dd></div>
+            <div class="vocab-item"><dt>binary</dt><dd>ორობითი</dd></div>
+            <div class="vocab-item"><dt>thing</dt><dd>საგანი</dd></div>
+            <div class="vocab-item"><dt>digital</dt><dd>ციფრული</dd></div>
+            <div class="vocab-item"><dt>boolean</dt><dd>მონაცემთა ტიპი 2 შესაძლო მნიშვნელობით: True, False</dd></div>
+            <div class="vocab-item"><dt>unit</dt><dd>საზომი ერთეული</dd></div>
+            <div class="vocab-item"><dt>trigger</dt><dd>გაღიზიანება, გამოწვევა</dd></div>
+            <div class="vocab-item"><dt>combination</dt><dd>ვარიანტი</dd></div>
+            <div class="vocab-item"><dt>accurate</dt><dd>ზუსტი</dd></div>
+            <div class="vocab-item"><dt>detect</dt><dd>დადგენა</dd></div>
+            <div class="vocab-item"><dt>uppercase</dt><dd>დიდი ასო</dd></div>
+            <div class="vocab-item"><dt>lowercase</dt><dd>პატარა ასო</dd></div>
+            <div class="vocab-item"><dt>degree</dt><dd>გრადუსი</dd></div>
+            <div class="vocab-item"><dt>presence</dt><dd>ყოფნა</dd></div>
+            <div class="vocab-item"><dt>combine</dt><dd>გაერთიანება</dd></div>
+            <div class="vocab-item"><dt>shape</dt><dd>ფორმა</dd></div>
+            <div class="vocab-item"><dt>navigation</dt><dd>ნავიგაცია</dd></div>
+            <div class="vocab-item"><dt>multiple</dt><dd>მრავალი</dd></div>
+            <div class="vocab-item"><dt>single</dt><dd>ერთი</dd></div>
+            <div class="vocab-item"><dt>impact</dt><dd>გავლენა</dd></div>
+            <div class="vocab-item"><dt>set</dt><dd>კომპლექტი</dd></div>
+            <div class="vocab-item"><dt>extension</dt><dd>გაფართოება</dd></div>
+            <div class="vocab-item"><dt>mark</dt><dd>მონიშვნა</dd></div>
+            <div class="vocab-item"><dt>unique</dt><dd>უნიკალური, განუმეორებელი</dd></div>
+            <div class="vocab-item"><dt>target</dt><dd>სამიზნე</dd></div>
+            <div class="vocab-item"><dt>checkbox</dt><dd>მოსანიშნი ყუთი</dd></div>
+            <div class="vocab-item"><dt>targets</dt><dd>უმიზნებს, მიუთითებს</dd></div>
+            <div class="vocab-item"><dt>id</dt><dd>უნიკალური ნომერი</dd></div>
+            <div class="vocab-item"><dt>for</dt><dd>ამისთვის (რაღაცისთვის)</dd></div>
+            <div class="vocab-item"><dt>hit area</dt><dd>მონიშვნის ფართობი</dd></div>
+            <div class="vocab-item"><dt>top</dt><dd>ზევით</dd></div>
+            <div class="vocab-item"><dt>label</dt><dd>ეტიკეტი</dd></div>
+            <div class="vocab-item"><dt>form</dt><dd>კითხვარი, ინფორმაციის შესავსები ანკეტა</dd></div>
+            <div class="vocab-item"><dt>solve problem</dt><dd>პროგრამის მოგვარება</dd></div>
+            <div class="vocab-item"><dt>control flow</dt><dd>დინების მართვა</dd></div>
+            <div class="vocab-item"><dt>techniques</dt><dd>ტექნიკები</dd></div>
+            <div class="vocab-item"><dt>sequence</dt><dd>თანმიმდევრობა</dd></div>
+            <div class="vocab-item"><dt>iteration</dt><dd>გამეორება</dd></div>
+            <div class="vocab-item"><dt>selection</dt><dd>შერჩევა</dd></div>
+            <div class="vocab-item"><dt>order</dt><dd>თანმდიმდევრობა</dd></div>
+            <div class="vocab-item"><dt>top</dt><dd>ზემოთ</dd></div>
+            <div class="vocab-item"><dt>bottom</dt><dd>ქვემოთ</dd></div>
+            <div class="vocab-item"><dt>repeat</dt><dd>გამეორება</dd></div>
+            <div class="vocab-item"><dt>algorithm</dt><dd>ნაბიჯ-ნაბიჯ ინსტრუქციები</dd></div>
+            <div class="vocab-item"><dt>follow path</dt><dd>გზას გაყოლა</dd></div>
+            <div class="vocab-item"><dt>notify</dt><dd>შეტყობინება</dd></div>
+            <div class="vocab-item"><dt>range</dt><dd>დიაპაზონი</dd></div>
+            <div class="vocab-item"><dt>represent</dt><dd>წარმოდგენა</dd></div>
+            <div class="vocab-item"><dt>flowchart</dt><dd>დიაგრამა</dd></div>
+            <div class="vocab-item"><dt>pseudocode</dt><dd>ფსევდოკოდი</dd></div>
+            <div class="vocab-item"><dt>natural language</dt><dd>ბუნებრივი გზა</dd></div>
+            <div class="vocab-item"><dt>different ways</dt><dd>სხვადასხვანაირად</dd></div>
+            <div class="vocab-item"><dt>range</dt><dd>დიაპაზონი</dd></div>
+            <div class="vocab-item"><dt>loop</dt><dd>მარყუჟი, ციკლი, გამეორება</dd></div>
+            <div class="vocab-item"><dt>iteration</dt><dd>გამეორება</dd></div>
+            <div class="vocab-item"><dt>keyword</dt><dd>რეზერვირებული სიტყვა ენაში</dd></div>
+            <div class="vocab-item"><dt>iterable</dt><dd>პროგრამირებაში დალაგებული მიმდევრობა</dd></div>
+            <div class="vocab-item"><dt>sum</dt><dd>ჯამი</dd></div>
+            <div class="vocab-item"><dt>while</dt><dd>რაღაცის განმავლობაში, იქამდე სანამ</dd></div>
+            <div class="vocab-item"><dt>infinite</dt><dd>უსასრულო</dd></div>
+            <div class="vocab-item"><dt>condition</dt><dd>პირობა</dd></div>
+            <div class="vocab-item"><dt>initial</dt><dd>საწყისი</dd></div>
+            <div class="vocab-item"><dt>drop-down menu</dt><dd>ჩამოსაშლელი მენიუ</dd></div>
+            <div class="vocab-item"><dt>select</dt><dd>არჩევა</dd></div>
+            <div class="vocab-item"><dt>option</dt><dd>ვარიანტი</dd></div>
+            <div class="vocab-item"><dt>choice</dt><dd>არჩევანი</dd></div>
+            <div class="vocab-item"><dt>pre-selected</dt><dd>წინასწარ არჩეული</dd></div>
+            <div class="vocab-item"><dt>audio</dt><dd>ხმა</dd></div>
+            <div class="vocab-item"><dt>autoplay</dt><dd>ავტომატური ჩართვა</dd></div>
+            <div class="vocab-item"><dt>loop</dt><dd>ციკლი, მარუჟი</dd></div>
+            <div class="vocab-item"><dt>muted</dt><dd>დამუნჯებული, ხმა გათიშული</dd></div>
+            <div class="vocab-item"><dt>control</dt><dd>მართვა</dd></div>
+            <div class="vocab-item"><dt>responsive</dt><dd>მორგებადი</dd></div>
+            <div class="vocab-item"><dt>article</dt><dd>სტატია</dd></div>
+            <div class="vocab-item"><dt>section</dt><dd>სექცია</dd></div>
+            <div class="vocab-item"><dt>aside</dt><dd>განზე</dd></div>
+            <div class="vocab-item"><dt>color</dt><dd>ფერი</dd></div>
+            <div class="vocab-item"><dt>background-color</dt><dd>ფონის ფერი</dd></div>
+            <div class="vocab-item"><dt>font-size</dt><dd>შრიფტის ზომა</dd></div>
+            <div class="vocab-item"><dt>font-weight</dt><dd>ტექსტის სისქე</dd></div>
+            <div class="vocab-item"><dt>text-align</dt><dd>ტექსტის განლაგება</dd></div>
+            <div class="vocab-item"><dt>border</dt><dd>საზღვარი</dd></div>
+            <div class="vocab-item"><dt>conditional statement</dt><dd>პირობითი განცხადება</dd></div>
+            <div class="vocab-item"><dt>decide</dt><dd>გადაწყვეტა</dd></div>
+            <div class="vocab-item"><dt>if</dt><dd>თუ</dd></div>
+            <div class="vocab-item"><dt>else</dt><dd>სხვა შემთხვევაში</dd></div>
+            <div class="vocab-item"><dt>even</dt><dd>ლუწი</dd></div>
+            <div class="vocab-item"><dt>odd</dt><dd>კენტი</dd></div>
+            <div class="vocab-item"><dt>dash</dt><dd>(-) სიმბოლო</dd></div>
+            <div class="vocab-item"><dt>divide</dt><dd>გაყოფა</dd></div>
+            <div class="vocab-item"><dt>inline element</dt><dd>ელემენტი რომელიც მხოლოდ იმ ადგილს იკავებს რაც სჭირდება</dd></div>
+            <div class="vocab-item"><dt>block level element</dt><dd>ელემენტი რომელიც მთალიანად იკავებს იმ სივრცეს რაც შეუძლია</dd></div>
+            <div class="vocab-item"><dt>collection</dt><dd>სიმრავლე</dd></div>
+            <div class="vocab-item"><dt>item</dt><dd>ელემენტი</dd></div>
+            <div class="vocab-item"><dt>list</dt><dd>სია</dd></div>
+            <div class="vocab-item"><dt>index</dt><dd>პოზიცია</dd></div>
+            <div class="vocab-item"><dt>square brackets</dt><dd>კვადრატული ბრჩხილები</dd></div>
+            <div class="vocab-item"><dt>table</dt><dd>ცხრილი</dd></div>
+            <div class="vocab-item"><dt>row</dt><dd>რიგი</dd></div>
+            <div class="vocab-item"><dt>column</dt><dd>სვეტი</dd></div>
+            <div class="vocab-item"><dt>data</dt><dd>მონაცემი</dd></div>
+            <div class="vocab-item"><dt>merge</dt><dd>გაერთიანება</dd></div>
+            <div class="vocab-item"><dt>cell</dt><dd>უჯრა</dd></div>
+            <div class="vocab-item"><dt>refer</dt><dd>მითითება</dd></div>
+            <div class="vocab-item"><dt>mutable</dt><dd>შეცვლადი</dd></div>
+            <div class="vocab-item"><dt>immutable</dt><dd>მნიშვნელობას ვერ შევუცვლით</dd></div>
+            <div class="vocab-item"><dt>slice</dt><dd>ნაჭერი/ჩამოჭრა</dd></div>
+            <div class="vocab-item"><dt>start</dt><dd>დასაწყისი</dd></div>
+            <div class="vocab-item"><dt>stop</dt><dd>დასასრული</dd></div>
+            <div class="vocab-item"><dt>step</dt><dd>ნაბიჯი</dd></div>
+            <div class="vocab-item"><dt>negative</dt><dd>უარყოფითი</dd></div>
+            <div class="vocab-item"><dt>Inline</dt><dd>ხაზში</dd></div>
+            <div class="vocab-item"><dt>Internal</dt><dd>შიდა</dd></div>
+            <div class="vocab-item"><dt>External</dt><dd>გარე</dd></div>
+            <div class="vocab-item"><dt>colon</dt><dd>ორწერტილი</dd></div>
+            <div class="vocab-item"><dt>semicolon</dt><dd>წერტილმძიმე</dd></div>
+            <div class="vocab-item"><dt>comma</dt><dd>მძიმე</dd></div>
+            <div class="vocab-item"><dt>curly braces</dt><dd>ფიგურული ბრჩხილები</dd></div>
+            <div class="vocab-item"><dt>CSS Rule</dt><dd>კოდი რომელიც სტილავს ელემენტებს</dd></div>
+            <div class="vocab-item"><dt>Selector</dt><dd></dd></div>
+            <div class="vocab-item"><dt>Declaration</dt><dd>კუთვნილებისა და მნიშვნელობის წყვილი</dd></div>
+            <div class="vocab-item"><dt>Property</dt><dd>კუთვნილებისა</dd></div>
+            <div class="vocab-item"><dt>Value</dt><dd>მნიშვნელობა</dd></div>
+            <div class="vocab-item"><dt>Inline</dt><dd>ხაზში</dd></div>
+            <div class="vocab-item"><dt>Internal</dt><dd>შიდა</dd></div>
+            <div class="vocab-item"><dt>External</dt><dd>გარე</dd></div>
+            <div class="vocab-item"><dt>define</dt><dd>განმარტება</dd></div>
+            <div class="vocab-item"><dt>return</dt><dd>დაბრუნება</dd></div>
+            <div class="vocab-item"><dt>parameter</dt><dd>ზოგადი ცვლადი რომელსაც ფუნქციას გადავცემთ დეფინიციისას</dd></div>
+            <div class="vocab-item"><dt>argument</dt><dd>მნიშვნელობა რომელსაც ფუნქციას გადავცემთ გამოძახებისას</dd></div>
+            <div class="vocab-item"><dt>function</dt><dd>კოდის ბლოკი, რომელიც ასრულებს კონკრეტულ დავალებას</dd></div>
+            <div class="vocab-item"><dt>lower</dt><dd>დაპატარავება</dd></div>
+            <div class="vocab-item"><dt>upper</dt><dd>გადიდება</dd></div>
+            <div class="vocab-item"><dt>find</dt><dd>პოვნა</dd></div>
+            <div class="vocab-item"><dt>RGB</dt><dd>Red, Green, Blue</dd></div>
+            <div class="vocab-item"><dt>Hex</dt><dd>თექვსმეტობითი</dd></div>
+            <div class="vocab-item"><dt>measuring unit</dt><dd>საზომი ერთეული</dd></div>
+            <div class="vocab-item"><dt>pixel</dt><dd>ეკრანის საზომი ერთეული</dd></div>
+            <div class="vocab-item"><dt>length</dt><dd>სიგრძე</dd></div>
+            <div class="vocab-item"><dt>append</dt><dd>დართვა</dd></div>
+            <div class="vocab-item"><dt>insert</dt><dd>ჩასმა</dd></div>
+            <div class="vocab-item"><dt>pop</dt><dd>ამოშლა</dd></div>
+            <div class="vocab-item"><dt>remove</dt><dd>წაშლა</dd></div>
+            <div class="vocab-item"><dt>define</dt><dd>განმარტება</dd></div>
+            <div class="vocab-item"><dt>return</dt><dd>დაბრუნება</dd></div>
+            <div class="vocab-item"><dt>parameter</dt><dd>ზოგადი ცვლადი რომელსაც ფუნქციას გადავცემთ დეფინიციისას</dd></div>
+            <div class="vocab-item"><dt>argument</dt><dd>მნიშვნელობა რომელსაც ფუნქციას გადავცემთ გამოძახებისას</dd></div>
+            <div class="vocab-item"><dt>function</dt><dd>კოდის ბლოკი, რომელიც ასრულებს კონკრეტულ დავალებას</dd></div>
+            <div class="vocab-item"><dt>text-decoration</dt><dd>ტექსტის დეკორაცია</dd></div>
+            <div class="vocab-item"><dt>text-decoration-style</dt><dd>ტექსტის დეკორაციის სტილი</dd></div>
+            <div class="vocab-item"><dt>text-decoration-line</dt><dd>ტექსტის დეკორაციის ხაზი</dd></div>
+            <div class="vocab-item"><dt>text-decoration-color</dt><dd>ტექსტის დეკორაციის ფერი</dd></div>
+            <div class="vocab-item"><dt>text-transform</dt><dd>ტექსტის გარდაქმნა</dd></div>
+            <div class="vocab-item"><dt>text-shadow</dt><dd>ტექტსტის ჩრდილი</dd></div>
+            <div class="vocab-item"><dt>dotted</dt><dd>წერტილოვანი</dd></div>
+            <div class="vocab-item"><dt>dashed</dt><dd>წყვეტილი</dd></div>
+            <div class="vocab-item"><dt>wavy</dt><dd>ტალღური</dd></div>
+            <div class="vocab-item"><dt>font-family</dt><dd>შრიფტის ტიპი</dd></div>
+            <div class="vocab-item"><dt>font-weight</dt><dd>შრიფტის სისქე</dd></div>
+            <div class="vocab-item"><dt>fallback</dt><dd>სათადარიგო</dd></div>
+            <div class="vocab-item"><dt>state</dt><dd>მდგოამრეობა</dd></div>
+            <div class="vocab-item"><dt>pseudo selectors</dt><dd>სელექტორები რომლებიც სტილავენ ელემენტების კონკრეტულ მდგოამრეობას</dd></div>
+            <div class="vocab-item"><dt>hover</dt><dd>მდგომარეობა როდესაც კურსორი არის ელემენტზე</dd></div>
+            <div class="vocab-item"><dt>active</dt><dd>მდგომარეობა როდესაც ხდება ელემენტზე დაწოლა</dd></div>
+            <div class="vocab-item"><dt>link</dt><dd>მდგომარეობა, აქტიურა სანამ მოხმარებელი ბმულზე გადავა</dd></div>
+            <div class="vocab-item"><dt>visited</dt><dd>ბმულის მდგომარეობა, აქტიურა მას შემდეგ რაც მომხმარებელი ბმულზე გადავა</dd></div>
+            <div class="vocab-item"><dt>min</dt><dd>მინიმალური</dd></div>
+            <div class="vocab-item"><dt>max</dt><dd>მაქსიმალური</dd></div>
+            <div class="vocab-item"><dt>sort</dt><dd>დალაგება</dd></div>
+            <div class="vocab-item"><dt>tuple</dt><dd>შეუცვლადი, დალაგებული სიმრავლე duplicated allowed</dd></div>
+            <div class="vocab-item"><dt>add</dt><dd>დამატება</dd></div>
+            <div class="vocab-item"><dt>remove</dt><dd>წაშლა</dd></div>
+            <div class="vocab-item"><dt>union</dt><dd>გაერთიანება</dd></div>
+            <div class="vocab-item"><dt>intersection</dt><dd>თანაკვეთა</dd></div>
+            <div class="vocab-item"><dt>clear</dt><dd>გასუფთავება</dd></div>
+            <div class="vocab-item"><dt>combined</dt><dd>გაერთანიებული</dd></div>
+            <div class="vocab-item"><dt>position</dt><dd>მდებაორება</dd></div>
+            <div class="vocab-item"><dt>top</dt><dd>ზევით</dd></div>
+            <div class="vocab-item"><dt>bottom</dt><dd>ქვემოთ</dd></div>
+            <div class="vocab-item"><dt>right</dt><dd>მარჯვნივ</dd></div>
+            <div class="vocab-item"><dt>left</dt><dd>მარცხნივ</dd></div>
+            <div class="vocab-item"><dt>fixed</dt><dd>გაწერილი</dd></div>
+            <div class="vocab-item"><dt>corner</dt><dd>კუთხე</dd></div>
+            <div class="vocab-item"><dt>relative</dt><dd>ნათესაური კავშირი</dd></div>
+        </div>
+
+        <div id="no-results" class="no-results-message">
+            No vocabulary items match your search.
+        </div>
+    </div>
+
+    <script>
+        // Get references to the necessary DOM elements
+        const searchInput = document.getElementById('vocab-search');
+        const vocabItems = document.querySelectorAll('.vocab-item');
+        const noResultsMessage = document.getElementById('no-results');
+
+        // Add an event listener to the search input that fires on every keystroke
+        searchInput.addEventListener('input', (event) => {
+            const query = event.target.value.toLowerCase().trim();
+            let visibleItemsCount = 0;
+
+            // Loop through each vocabulary item
+            vocabItems.forEach(item => {
+                const term = item.querySelector('dt').textContent.toLowerCase();
+                const definition = item.querySelector('dd').textContent.toLowerCase();
+
+                // Check if the search query is in the term or definition
+                const isMatch = term.includes(query) || definition.includes(query);
+
+                // Show or hide the item based on whether it's a match
+                item.style.display = isMatch ? 'grid' : 'none';
+
+                if (isMatch) visibleItemsCount++;
+            });
+
+            // Show or hide the "no results" message
+            noResultsMessage.style.display = visibleItemsCount === 0 ? 'block' : 'none';
+        });
+    </script>
+</body>
+</html>
